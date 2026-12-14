@@ -72,6 +72,20 @@ const ASSETS: Record<string, Asset> = {
 		stem: "shot-orbitalnc-card",
 		widths: [320, 640],
 	},
+	"/images/vorynth/vorynth-brief.png": {
+		src: "/images/vorynth/vorynth-brief.png",
+		width: 1293,
+		height: 920,
+		stem: "shot-vorynth",
+		widths: [640, 1180],
+	},
+	"/images/vorynth/vorynth-card.png": {
+		src: "/images/vorynth/vorynth-card.png",
+		width: 570,
+		height: 920,
+		stem: "shot-vorynth-card",
+		widths: [320],
+	},
 };
 
 export interface PictureSource {

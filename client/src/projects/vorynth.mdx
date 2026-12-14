@@ -1,0 +1,84 @@
+---
+title: "Vorynth"
+description: "A local-first personal intelligence engine for the desktop — RSS/Atom collection, AI briefings, and FTS5 plus RAG search over a private SQLite store. Tauri, React and a NestJS engine."
+image: "/images/vorynth/vorynth-brief.png"
+imageAlt: "The Vorynth desktop app on macOS showing the Today's Intelligence Brief with ranked stories, range and domain filters"
+cardImage: "/images/vorynth/vorynth-card.png"
+demoUrl: "https://vorynth.omidrezakeshtkar.dev"
+githubUrl: "https://github.com/omidnw/vorynth"
+status: "In progress"
+featured: true
+startDate: "2026-07-19"
+category: "Desktop Application"
+technologies:
+  [
+    "Tauri",
+    "React",
+    "TypeScript",
+    "Rust",
+    "NestJS",
+    "Fastify",
+    "SQLite",
+    "Drizzle ORM",
+    "LangGraph",
+    "i18next",
+  ]
+tags:
+  [
+    "Tauri",
+    "React",
+    "TypeScript",
+    "NestJS",
+    "SQLite",
+    "FTS5",
+    "RAG",
+    "LangGraph",
+    "i18n",
+    "RTL",
+    "Local-first",
+  ]
+---
+
+Vorynth turns the daily flood of news and research into one short intelligence brief. It collects from the sources you choose, ranks what matters and explains why — entirely on your own machine.
+
+It is a desktop application, not a website: a Tauri shell carries the React interface, and a local NestJS engine owns every decision behind it. No account, no telemetry, no server-side reading history.
+
+## From sources to a brief
+
+- **Collection** — RSS/Atom sources polled on per-source windows with rate limiting, through curated starter lists or the ones you write yourself.
+- **Normalization** — deduplication, classification and importance scoring before anything reaches the screen.
+- **LangGraph pipeline** — collect → normalize → dedupe → rank → classify → analyze → brief, with the workflow owning every step.
+- **Period briefings** — daily, weekly and monthly summaries with takeaways, recommended actions and semantic themes.
+- **Background generation** — briefs are built asynchronously with live progress, so the app can be closed and reopened.
+
+## Finding things again
+
+Full-text search runs on **SQLite FTS5**, including Persian/Arabic diacritic normalization and prefix matching. Alongside it, **RAG search** answers natural-language questions and cites the articles it used. Everything searchable lands in an archive with collections, folders, tags and notes, backed by exportable database snapshots with a manifest.
+
+## Local by design
+
+- API keys, reading history and generated briefs stay on the device; the only outbound calls are the feeds you subscribe to and the AI provider you configure.
+- The React layer holds no business logic — collection, analysis, localisation and report generation all live in the engine.
+- SQLite through Drizzle ORM is the single store, so a backup is a snapshot and a restore is one file.
+
+## Platforms
+
+macOS 12+ (Apple Silicon and Intel), Windows 10+ (x64 and ARM64), Linux x64/ARM64 (deb, rpm, AppImage), FreeBSD, and an experimental HarmonyOS bundle.
+
+## Languages and RTL
+
+Ten bundled interface languages — English, Persian, Arabic, Korean, Japanese, Chinese, Hebrew, Spanish, German and Russian — with genuine RTL layouts for Persian, Arabic and Hebrew, plus RTL auto-detection for AI output. Any other language can be imported as a user catalog.
+
+## Tech stack
+
+| Layer | Stack |
+|---|---|
+| Shell | Tauri v2, Rust sidecar launcher |
+| Desktop UI | React 18, Vite, Tailwind CSS, react-i18next |
+| Engine | NestJS, Fastify, TypeScript, LangGraph.js |
+| Data | SQLite (better-sqlite3), Drizzle ORM, FTS5 |
+| AI providers | OpenAI, Anthropic Claude, Google Gemini, Ollama, OpenCode |
+
+## Availability
+
+The source is public and MIT-licensed at [github.com/omidnw/vorynth](https://github.com/omidnw/vorynth), with release builds for each supported platform. The website is [vorynth.omidrezakeshtkar.dev](https://vorynth.omidrezakeshtkar.dev). Version 1.8.6, in active development.
