@@ -37,7 +37,7 @@
 	opacity: 0.5;
 }
 
-/* ---------- Stationary signal highlights ---------- */
+/* ---------- Signal highlights ---------- */
 .circuit-signals path {
 	fill: none;
 	stroke: hsl(var(--primary));
@@ -56,6 +56,25 @@
 	}
 	50% {
 		opacity: 0.65;
+	}
+}
+
+/* ---------- Travelling signals (desktop only) ----------
+   The original dash-offset pulse was measured on a mobile Lighthouse run and
+   replaced with the opacity pulse above. Desktop viewports have the paint
+   headroom for the real thing, so the pulse travels along each trace there
+   while phones and tablets keep the cheaper fade. Durations and delays still
+   come from the component's inline styles, so each trace keeps its own rhythm. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+	.circuit-signals path {
+		animation-name: circuit-flow;
+		animation-timing-function: linear;
+	}
+}
+
+@keyframes circuit-flow {
+	to {
+		stroke-dashoffset: -646;
 	}
 }
 
